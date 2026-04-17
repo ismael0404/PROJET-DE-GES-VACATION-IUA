@@ -85,6 +85,19 @@ try {
             $description   = cleanInput($_POST['description'] ?? '');
             $statut        = cleanInput($_POST['statut'] ?? 'effectuee');
 
+            // Vérification des conflits d'horaire (en excluant l'ID courant)
+            $conflit = executeQuery("
+                SELECT id, heure_debut, heure_fin FROM vacations 
+                WHERE enseignant_id = ? AND date_vacation = ? 
+                AND (heure_debut < ? AND heure_fin > ?) AND id != ?
+            ", [$enseignant_id, $date_vacation, $heure_fin, $heure_debut, $id])->fetch();
+
+            if ($conflit) {
+                setFlashMessage('error', "Conflit d'horaire : L'enseignant a déjà une vacation de " . substr($conflit['heure_debut'], 0, 5) . " à " . substr($conflit['heure_fin'], 0, 5) . " à cette date.");
+                header('Location: ' . $_SERVER['HTTP_REFERER']);
+                exit;
+            }
+
             $ens = executeQuery("SELECT taux_horaire FROM enseignants WHERE id = ?", [$enseignant_id])->fetch();
             $calc = calculateVacationAmounts($duree_heures, $ens['taux_horaire'] ?? 5000);
 

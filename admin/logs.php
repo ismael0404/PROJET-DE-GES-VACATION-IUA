@@ -13,13 +13,15 @@ $currentPage = 'logs';
 // Filtres
 $filterAction = cleanInput($_GET['action_filter'] ?? '');
 $filterUser = intval($_GET['user_filter'] ?? 0);
-$filterDate = cleanInput($_GET['date_filter'] ?? '');
+$filterDateStart = cleanInput($_GET['date_start'] ?? '');
+$filterDateEnd = cleanInput($_GET['date_end'] ?? '');
 
 $where = '1=1';
 $params = [];
 if ($filterAction) { $where .= " AND l.action = ?"; $params[] = $filterAction; }
 if ($filterUser > 0) { $where .= " AND l.user_id = ?"; $params[] = $filterUser; }
-if ($filterDate) { $where .= " AND DATE(l.created_at) = ?"; $params[] = $filterDate; }
+if ($filterDateStart) { $where .= " AND DATE(l.created_at) >= ?"; $params[] = $filterDateStart; }
+if ($filterDateEnd) { $where .= " AND DATE(l.created_at) <= ?"; $params[] = $filterDateEnd; }
 
 $page = max(1, intval($_GET['page'] ?? 1));
 $perPage = 25;
@@ -70,13 +72,17 @@ include __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="form-group" style="margin:0;min-width:150px;">
-                <label style="font-size:12px;">Date</label>
-                <input type="date" name="date_filter" class="form-control" value="<?= $filterDate ?>" style="padding:8px 12px;">
+            <div class="form-group" style="margin:0;min-width:120px;">
+                <label style="font-size:12px;">Du (Date)</label>
+                <input type="date" name="date_start" class="form-control" value="<?= $filterDateStart ?>" style="padding:8px 12px;">
+            </div>
+            <div class="form-group" style="margin:0;min-width:120px;">
+                <label style="font-size:12px;">Au (Date)</label>
+                <input type="date" name="date_end" class="form-control" value="<?= $filterDateEnd ?>" style="padding:8px 12px;">
             </div>
             <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-filter"></i> Filtrer</button>
-            <?php if ($filterAction || $filterUser || $filterDate): ?>
-            <a href="<?= BASE_URL ?>admin/logs.php" class="btn btn-outline btn-sm"><i class="fas fa-times"></i> Reset</a>
+            <?php if ($filterAction || $filterUser || $filterDateStart || $filterDateEnd): ?>
+            <a href="<?= BASE_URL ?>admin/logs.php" class="btn btn-outline btn-sm"><i class="fas fa-times"></i> Réinitialiser</a>
             <?php endif; ?>
         </form>
     </div>

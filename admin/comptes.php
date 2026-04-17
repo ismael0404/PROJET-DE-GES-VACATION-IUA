@@ -179,10 +179,11 @@ include __DIR__ . '/../includes/header.php';
                                 <form method="POST" style="display:inline"><input type="hidden" name="action" value="toggle_status"><input type="hidden" name="user_id" value="<?= $u['id'] ?>"><input type="hidden" name="new_status" value="actif">
                                     <button class="btn-icon success" title="Activer"><i class="fas fa-check"></i></button></form>
                                 <?php endif; ?>
-                                <form method="POST" style="display:inline"><input type="hidden" name="action" value="reset_password"><input type="hidden" name="user_id" value="<?= $u['id'] ?>">
-                                    <button class="btn-icon edit" title="Réinitialiser mot de passe"><i class="fas fa-key"></i></button></form>
-                                <form method="POST" style="display:inline" onsubmit="return confirm('Supprimer ce compte ?')"><input type="hidden" name="action" value="delete_user"><input type="hidden" name="user_id" value="<?= $u['id'] ?>">
-                                    <button class="btn-icon delete" title="Supprimer"><i class="fas fa-trash"></i></button></form>
+                                <form method="POST" style="display:inline" onsubmit="return confirm('Forcer la réinitialisation du mot de passe pour cet utilisateur ?')"><input type="hidden" name="action" value="reset_password"><input type="hidden" name="user_id" value="<?= $u['id'] ?>">
+                                    <button class="btn-icon edit" title="Forcer réinitialisation mot de passe"><i class="fas fa-key"></i></button></form>
+                                <a href="<?= BASE_URL ?>admin/logs.php?user_filter=<?= $u['id'] ?>" class="btn-icon info" title="Voir l'activité"><i class="fas fa-history"></i></a>
+                                <form method="POST" style="display:inline" onsubmit="return confirm('Supprimer ce compte définitivement ?')"><input type="hidden" name="action" value="delete_user"><input type="hidden" name="user_id" value="<?= $u['id'] ?>">
+                                    <button class="btn-icon delete" title="Supprimer le compte"><i class="fas fa-trash"></i></button></form>
                             </div>
                             <?php else: ?>
                             <span class="badge info">Vous</span>

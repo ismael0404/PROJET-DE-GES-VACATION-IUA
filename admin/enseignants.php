@@ -28,8 +28,27 @@ if (!empty($search)) {
 $total = countRows('enseignants', !empty($search) ? "nom LIKE ? OR prenom LIKE ? OR email LIKE ? OR specialite LIKE ?" : '', $params);
 $totalPages = ceil($total / $perPage);
 
-$enseignants = executeQuery("SELECT * FROM enseignants $where ORDER BY nom ASC LIMIT $perPage OFFSET $offset", $params)->fetchAll();
+$enseignants = executeQuery("
+    SELECT e.*,
+           (SELECT COUNT(DISTINCT cours_id) FROM vacations WHERE enseignant_id = e.id) as nb_cours,
+           (SELECT COALESCE(SUM(duree_heures), 0) FROM vacations WHERE enseignant_id = e.id AND statut = 'effectuee') as total_heures,
+           (SELECT COUNT(*) FROM vacations WHERE enseignant_id = e.id AND statut = 'effectuee') as total_vacations,
+           (SELECT COUNT(*) FROM vacations WHERE enseignant_id = e.id AND statut = 'effectuee' AND validation_statut = 'validee') as vacations_validees
+    FROM enseignants e $where ORDER BY e.nom ASC LIMIT $perPage OFFSET $offset
+", $params)->fetchAll();
 
+foreach ($enseignants as &$e) {
+    $e['taux_validation'] = $e['total_vacations'] > 0 ? round(($e['vacations_validees'] / $e['total_vacations']) * 100) : 0;
+    if ($e['total_vacations'] == 0) {
+        $e['badge_perf'] = ['info', 'Nouveau'];
+    } elseif ($e['taux_validation'] >= 90) {
+        $e['badge_perf'] = ['success', 'Excellent'];
+    } elseif ($e['taux_validation'] >= 60) {
+        $e['badge_perf'] = ['primary', 'Moyen'];
+    } else {
+        $e['badge_perf'] = ['danger', 'À surveiller'];
+    }
+}
 include __DIR__ . '/../includes/header.php';
 ?>
 
@@ -64,10 +83,11 @@ include __DIR__ . '/../includes/header.php';
                     <tr>
                         <th>#</th>
                         <th>Nom & Prénom</th>
-                        <th>Email</th>
-                        <th>Téléphone</th>
+                        <th>Contact</th>
                         <th>Spécialité</th>
-                        <th>Taux horaire</th>
+                        <th>Stats</th>
+                        <th>Taux Horaire</th>
+                        <th>Performance</th>
                         <th>Statut</th>
                         <th>Actions</th>
                     </tr>
@@ -86,11 +106,21 @@ include __DIR__ . '/../includes/header.php';
                     <?php else: foreach ($enseignants as $i => $e): ?>
                     <tr>
                         <td><?= $offset + $i + 1 ?></td>
-                        <td><strong><?= htmlspecialchars($e['prenom'] . ' ' . $e['nom']) ?></strong></td>
-                        <td><?= htmlspecialchars($e['email']) ?></td>
-                        <td><?= htmlspecialchars($e['telephone'] ?? '—') ?></td>
+                        <td>
+                            <strong><?= htmlspecialchars($e['prenom'] . ' ' . $e['nom']) ?></strong>
+                        </td>
+                        <td>
+                            <div style="font-size:13px;"><i class="fas fa-envelope" style="color:var(--text-muted);"></i> <?= htmlspecialchars($e['email']) ?></div>
+                            <div style="font-size:13px;"><i class="fas fa-phone" style="color:var(--text-muted);"></i> <?= htmlspecialchars($e['telephone'] ?? '—') ?></div>
+                        </td>
                         <td><span class="badge primary"><?= htmlspecialchars($e['specialite'] ?? '—') ?></span></td>
-                        <td><?= number_format($e['taux_horaire'], 0, ',', ' ') ?> FCFA</td>
+                        <td>
+                            <div style="font-size:12px;color:var(--text-muted);"><i class="fas fa-book"></i> <?= $e['nb_cours'] ?> cours</div>
+                            <div style="font-size:12px;color:var(--text-muted);"><i class="fas fa-clock"></i> <?= number_format($e['total_heures'], 1) ?>h eff.</div>
+                            <div style="font-size:12px;color:var(--text-muted);"><i class="fas fa-check-double"></i> <?= $e['taux_validation'] ?>% validé</div>
+                        </td>
+                        <td><strong><?= number_format($e['taux_horaire'], 0, ',', ' ') ?> F</strong></td>
+                        <td><span class="badge <?= $e['badge_perf'][0] ?>"><?= $e['badge_perf'][1] ?></span></td>
                         <td>
                             <span class="badge <?= $e['statut'] === 'actif' ? 'success' : 'danger' ?>">
                                 <?= ucfirst($e['statut']) ?>

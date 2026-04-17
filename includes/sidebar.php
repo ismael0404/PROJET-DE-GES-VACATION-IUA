@@ -103,6 +103,11 @@ try {
                 <i class="fas fa-chart-bar"></i>
                 <span>Rapports</span>
             </a>
+            
+            <a href="<?= BASE_URL ?>admin/rapports_avances.php" class="nav-link <?= $currentPage === 'rapports_avances' ? 'active' : '' ?>">
+                <i class="fas fa-chart-line"></i>
+                <span>Rapports Avancés</span>
+            </a>
         </div>
 
         <div class="nav-section">
@@ -119,6 +124,16 @@ try {
             <a href="<?= BASE_URL ?>admin/messagerie.php" class="nav-link <?= $currentPage === 'messagerie' ? 'active' : '' ?>">
                 <i class="fas fa-envelope"></i>
                 <span>Messagerie</span>
+            </a>
+            
+            <a href="<?= BASE_URL ?>admin/demandes.php" class="nav-link <?= $currentPage === 'demandes' ? 'active' : '' ?>">
+                <i class="fas fa-inbox"></i>
+                <span>Demandes Enseignants</span>
+            </a>
+            
+            <a href="<?= BASE_URL ?>admin/documents.php" class="nav-link <?= $currentPage === 'documents' ? 'active' : '' ?>">
+                <i class="fas fa-folder-open"></i>
+                <span>Gestion Documentaire</span>
             </a>
             
             <a href="<?= BASE_URL ?>admin/notifications.php" class="nav-link <?= $currentPage === 'notifications' ? 'active' : '' ?>">

@@ -120,10 +120,19 @@ include __DIR__ . '/../includes/header.php';
                             <?php else: ?>—<?php endif; ?>
                         </td>
                         <td>
-                            <span class="badge <?= getWorkflowColor($v['workflow_statut'] ?? 'termine') ?>">
-                                <i class="fas <?= getWorkflowIcon($v['workflow_statut'] ?? 'termine') ?>" style="margin-right:3px;font-size:10px;"></i>
-                                <?= getWorkflowLabel($v['workflow_statut'] ?? 'termine') ?>
-                            </span>
+                            <div class="workflow-steps" style="display:flex; align-items:center; gap:4px; font-size:12px;" title="<?= getWorkflowLabel($v['workflow_statut'] ?? 'termine') ?>">
+                                <?php
+                                $ws = $v['workflow_statut'] ?? 'termine';
+                                $wColor1 = 'var(--success)'; // Toujours terminé quand il apparaît ici (sauf si statut=planifié, mais c'est admin)
+                                $wColor2 = in_array($ws, ['valide', 'paye']) ? 'var(--success)' : 'var(--border-dark)';
+                                $wColor3 = ($ws === 'paye') ? 'var(--success)' : 'var(--border-dark)';
+                                ?>
+                                <span title="Terminé (Enseignant)"><i class="fas fa-check-circle" style="color:<?= $wColor1 ?>"></i></span>
+                                <span style="height:2px; width:12px; background:<?= $wColor2 ?>"></span>
+                                <span title="Validé (Admin)"><i class="fas fa-check-circle" style="color:<?= $wColor2 ?>"></i></span>
+                                <span style="height:2px; width:12px; background:<?= $wColor3 ?>"></span>
+                                <span title="Payé (Comptable)"><i class="fas fa-check-circle" style="color:<?= $wColor3 ?>"></i></span>
+                            </div>
                         </td>
                         <td>
                             <div class="btn-group">
