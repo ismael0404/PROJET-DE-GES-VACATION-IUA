@@ -9,7 +9,7 @@ requireRole(['comptable']);
 
 $pageTitle = 'Tableau de bord financier';
 $currentPage = 'dashboard';
-$moisActuel = getFrenchMonth(date('n'));
+$moisActuel = getMoisFrancais(date('n'));
 $anneeActuelle = date('Y');
 
 // 1. GESTION DU BUDGET

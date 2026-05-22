@@ -10,7 +10,7 @@ requireRole(['comptable']);
 $pageTitle = 'Calcul & Simulation des salaires';
 $currentPage = 'calcul_salaires';
 
-$filterMois = cleanInput($_GET['mois'] ?? getFrenchMonth(date('n')));
+$filterMois = cleanInput($_GET['mois'] ?? getMoisFrancais(date('n')));
 $filterAnnee = intval($_GET['annee'] ?? date('Y'));
 $modeSimulation = isset($_GET['simuler']) && $_GET['simuler'] == 1;
 

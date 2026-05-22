@@ -107,7 +107,7 @@ include __DIR__ . '/../includes/header.php';
 <div style="margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
     <div>
         <h1 style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px;">
-            Bonjour, <?= htmlspecialchars($currentUser['prenom']) ?> 👋
+            Bonjour, <?= htmlspecialchars($currentUser['prenom']) ?> 
         </h1>
         <p style="color:var(--text-secondary);margin-bottom:10px;">Bienvenue dans votre espace enseignant.</p>
         <?php if ($nbCoursAujourdhui > 0): ?>
