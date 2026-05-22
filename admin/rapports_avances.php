@@ -88,7 +88,7 @@ include __DIR__ . '/../includes/header.php';
 
 <!-- 1. Bilan Mensuel -->
 <div class="card" id="sec_mensuel">
-    <div class="card-header" style="background:#f8fafc;">
+    <div class="card-header" style="background:var(--bg);">
         <h2><i class="fas fa-calendar-alt"></i> Rapport Global Mensuel (<?= $anneeEnCours ?>)</h2>
     </div>
     <div class="card-body no-padding">
@@ -110,7 +110,7 @@ include __DIR__ . '/../includes/header.php';
                         <td><strong style="color:var(--success)"><?= formatMontant($rm['depense']) ?></strong></td>
                     </tr>
                     <?php endforeach; ?>
-                    <tr style="background:#ebf8ff;font-weight:bold;font-size:16px;">
+                    <tr style="background:var(--primary-light);font-weight:bold;font-size:16px;">
                         <td>TOTAL ANNUEL</td>
                         <td><?= $t_vac ?></td>
                         <td><?= number_format($t_h, 1) ?>h</td>
@@ -125,7 +125,7 @@ include __DIR__ . '/../includes/header.php';
 
 <!-- 2. Performance Enseignants -->
 <div class="card" id="sec_enseignants">
-    <div class="card-header" style="background:#f8fafc;">
+    <div class="card-header" style="background:var(--bg);">
         <h2><i class="fas fa-chalkboard-teacher"></i> Performance et Coût par Enseignant</h2>
     </div>
     <div class="card-body no-padding">
@@ -159,7 +159,7 @@ include __DIR__ . '/../includes/header.php';
 
 <!-- 3. Dépenses par cours -->
 <div class="card" id="sec_cours">
-    <div class="card-header" style="background:#f8fafc;">
+    <div class="card-header" style="background:var(--bg);">
         <h2><i class="fas fa-book-open"></i> Bilan et Dépenses par Cours</h2>
     </div>
     <div class="card-body no-padding">

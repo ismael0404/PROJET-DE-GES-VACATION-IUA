@@ -89,11 +89,11 @@ include __DIR__ . '/../includes/header.php';
 </div>
 
 <?php if ($alerteDepassement): ?>
-<div class="alert alert-danger" style="background:#fff5f5;border-left:4px solid #e53e3e;padding:15px;margin-bottom:20px;border-radius:4px;display:flex;align-items:center;gap:15px;">
+<div class="alert alert-danger" style="background:var(--danger-light);border-left:4px solid #e53e3e;padding:15px;margin-bottom:20px;border-radius:4px;display:flex;align-items:center;gap:15px;">
     <i class="fas fa-exclamation-triangle" style="color:#e53e3e;font-size:24px;"></i>
     <div>
-        <h4 style="color:#c53030;margin:0;font-size:16px;">Alerte Budget Dépassé !</h4>
-        <p style="margin:5px 0 0 0;font-size:14px;color:#742a2a;">Les dépenses de ce mois (<?= formatMontant($depensesReelles) ?>) dépassent le budget alloué (<?= formatMontant($budgetPrevu) ?>).</p>
+        <h4 style="color:var(--danger);margin:0;font-size:16px;">Alerte Budget Dépassé !</h4>
+        <p style="margin:5px 0 0 0;font-size:14px;color:var(--text-secondary);">Les dépenses de ce mois (<?= formatMontant($depensesReelles) ?>) dépassent le budget alloué (<?= formatMontant($budgetPrevu) ?>).</p>
     </div>
 </div>
 <?php endif; ?>
@@ -173,14 +173,14 @@ include __DIR__ . '/../includes/header.php';
         <div class="card-header"><h2><i class="fas fa-bolt"></i> Actions requises</h2></div>
         <div class="card-body">
             <?php if ($vacationsAGenerer > 0): ?>
-            <div style="background:#fffaf0;border:1px solid #feebc8;border-radius:8px;padding:15px;display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;">
+            <div style="background:var(--warning-light);border:1px solid var(--border);border-radius:8px;padding:15px;display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;">
                 <div style="display:flex;align-items:center;gap:15px;">
                     <div style="background:#dd6b20;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">
                         <?= $vacationsAGenerer ?>
                     </div>
                     <div>
-                        <h4 style="margin:0;color:#c05621;font-size:15px;">Vacations validées</h4>
-                        <p style="margin:0;font-size:13px;color:#dd6b20;">En attente de génération de paie</p>
+                        <h4 style="margin:0;color:var(--warning);font-size:15px;">Vacations validées</h4>
+                        <p style="margin:0;font-size:13px;color:var(--text-secondary);">En attente de génération de paie</p>
                     </div>
                 </div>
                 <a href="<?= BASE_URL ?>comptable/calcul_salaires.php" class="btn btn-sm" style="background:#dd6b20;color:#fff;">Traiter</a>

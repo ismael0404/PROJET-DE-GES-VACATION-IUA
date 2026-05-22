@@ -134,7 +134,7 @@ include __DIR__ . '/../includes/header.php';
     <div style="display:flex; flex-direction:column; gap:25px;">
         <div class="card" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: none;">
             <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding: 20px;">
-                <h2 style="font-size: 16px; font-weight: 700; color: #2d3748;"><i class="fas fa-chart-line" style="color: var(--primary); margin-right: 8px;"></i> Évolution mensuelle (Heures)</h2>
+                <h2 style="font-size: 16px; font-weight: 700; color: var(--text);"><i class="fas fa-chart-line" style="color: var(--primary); margin-right: 8px;"></i> Évolution mensuelle (Heures)</h2>
             </div>
             <div class="card-body">
                 <canvas id="chartHeures" height="250"></canvas>
@@ -144,7 +144,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="grid-2">
             <div class="card" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: none;">
                 <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding: 20px;">
-                    <h2 style="font-size: 16px; font-weight: 700; color: #2d3748;"><i class="fas fa-chart-pie" style="color: var(--warning); margin-right: 8px;"></i> Répartition par cours (Top 5)</h2>
+                    <h2 style="font-size: 16px; font-weight: 700; color: var(--text);"><i class="fas fa-chart-pie" style="color: var(--warning); margin-right: 8px;"></i> Répartition par cours (Top 5)</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="chartCours" height="200"></canvas>
@@ -152,7 +152,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
             <div class="card" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: none;">
                 <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding: 20px;">
-                    <h2 style="font-size: 16px; font-weight: 700; color: #2d3748;"><i class="fas fa-chart-bar" style="color: #805ad5; margin-right: 8px;"></i> Évolution Dépenses</h2>
+                    <h2 style="font-size: 16px; font-weight: 700; color: var(--text);"><i class="fas fa-chart-bar" style="color: #805ad5; margin-right: 8px;"></i> Évolution Dépenses</h2>
                 </div>
                 <div class="card-body">
                     <canvas id="chartDepenses" height="200"></canvas>
@@ -165,9 +165,9 @@ include __DIR__ . '/../includes/header.php';
     <div style="display:flex; flex-direction:column; gap:25px;">
         
         <!-- Recommandations du système -->
-        <div class="card" style="background: linear-gradient(to bottom right, #ffffff, #f7fafc); box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
-            <div class="card-header" style="border-bottom: 1px solid #edf2f7; padding: 15px 20px;">
-                <h2 style="font-size: 16px; font-weight: 700; color: #2d3748;">
+        <div class="card" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid var(--border);">
+            <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding: 15px 20px;">
+                <h2 style="font-size: 16px; font-weight: 700; color: var(--text);">
                     <i class="fas fa-brain" style="color: #ed8936; margin-right: 8px;"></i> Assistant Décisionnel
                 </h2>
             </div>
@@ -186,7 +186,7 @@ include __DIR__ . '/../includes/header.php';
                 ?>
                     <div style="display:flex; align-items:flex-start; gap: 12px; background: <?= $bg ?>; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid <?= $color ?>;">
                         <i class="fas <?= $rec['icon'] ?>" style="color: <?= $color ?>; margin-top: 3px;"></i>
-                        <div style="font-size: 13px; font-weight: 500; color: #2d3748; line-height: 1.4;">
+                        <div style="font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4;">
                             <?= $rec['msg'] ?>
                         </div>
                     </div>
@@ -197,7 +197,7 @@ include __DIR__ . '/../includes/header.php';
         <!-- Activité Temps Réel -->
         <div class="card" style="box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: none;">
             <div class="card-header" style="border-bottom: 1px solid var(--border-light); padding: 15px 20px; display:flex; justify-content:space-between; align-items:center;">
-                <h2 style="font-size: 16px; font-weight: 700; color: #2d3748;"><i class="fas fa-satellite-dish" style="color: var(--success); margin-right: 8px;"></i> Activité Temps Réel</h2>
+                <h2 style="font-size: 16px; font-weight: 700; color: var(--text);"><i class="fas fa-satellite-dish" style="color: var(--success); margin-right: 8px;"></i> Activité Temps Réel</h2>
                 <span class="badge success"><?= $connexionsDuJour ?> co. aujourd'hui</span>
             </div>
             <div class="card-body" style="padding: 15px 20px;">
@@ -212,7 +212,7 @@ include __DIR__ . '/../includes/header.php';
                             <i class="fas <?= $iconInfo[0] ?>" style="font-size:12px;"></i>
                         </div>
                         <div>
-                            <div style="font-size:13px; color:#2d3748;">
+                            <div style="font-size:13px; color:var(--text);">
                                 <strong><?= htmlspecialchars($log['prenom'] . ' ' . $log['nom'] ?: 'Système') ?></strong> 
                                 a effectué l'action <span style="font-weight:600; color:var(--primary);"><?= $log['action'] ?></span>
                             </div>
