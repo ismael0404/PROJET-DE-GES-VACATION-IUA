@@ -41,7 +41,7 @@ include __DIR__ . '/../includes/header.php';
 <div class="document-container">
     <div class="document-header">
         <div class="logo">
-            <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="logo-icon"><img src="<?= BASE_URL ?>assets/image/logo.jfif" alt="IUA Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"></div>
             <div class="logo-text">
                 <h1>IUA Vacations</h1>
                 <p>Institut Universitaire d'Abidjan</p>

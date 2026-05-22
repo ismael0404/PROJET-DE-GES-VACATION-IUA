@@ -173,9 +173,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .login-logo {
-            width: 76px;
-            height: 76px;
-            background: linear-gradient(135deg, #2b6cb0, #4299e1);
+            width: 90px;
+            height: 90px;
             border-radius: 20px;
             display: flex;
             align-items: center;
@@ -183,6 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin: 0 auto 20px;
             box-shadow: 0 8px 24px rgba(43, 108, 176, 0.35);
             animation: logoPulse 2s ease-in-out infinite;
+            overflow: hidden;
         }
 
         @keyframes logoPulse {
@@ -190,7 +190,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             50% { box-shadow: 0 8px 36px rgba(43, 108, 176, 0.5); }
         }
 
-        .login-logo i { font-size: 34px; color: #fff; }
+        .login-logo img { width: 100%; height: 100%; object-fit: cover; }
 
         .login-header h1 {
             font-size: 26px;
@@ -412,7 +412,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="login-card">
             <div class="login-header">
                 <div class="login-logo">
-                    <i class="fas fa-graduation-cap"></i>
+                    <img src="assets/image/logo.jfif" alt="IUA Logo">
                 </div>
                 <h1>IUA Vacations</h1>
                 <p>Institut Universitaire d'Abidjan — Gestion des Vacations</p>

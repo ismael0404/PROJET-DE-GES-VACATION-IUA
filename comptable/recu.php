@@ -41,7 +41,7 @@ include __DIR__ . '/../includes/header.php';
 <div class="document-container" style="max-width: 600px; border-top: 10px solid #38a169;">
     <div class="document-header" style="border-bottom: 2px solid #38a169;">
         <div class="logo">
-            <div class="logo-icon" style="background: #38a169;"><i class="fas fa-receipt"></i></div>
+            <div class="logo-icon" style="background: #38a169;"><img src="<?= BASE_URL ?>assets/image/logo.jfif" alt="IUA Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;"></div>
             <div class="logo-text">
                 <h1 style="color: #38a169;">IUA Vacations</h1>
                 <p>Reçu de Paiement</p>

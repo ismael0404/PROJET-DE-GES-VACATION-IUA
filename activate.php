@@ -85,14 +85,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['token'])) {
         @keyframes slideUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         .header { text-align: center; margin-bottom: 32px; }
         .logo {
-            width: 72px; height: 72px;
-            background: linear-gradient(135deg, #38a169, #48bb78);
+            width: 80px; height: 80px;
             border-radius: 18px;
             display: flex; align-items: center; justify-content: center;
             margin: 0 auto 16px;
             box-shadow: 0 8px 24px rgba(56,161,105,0.35);
+            overflow: hidden;
         }
-        .logo i { font-size: 30px; color: #fff; }
+        .logo img { width: 100%; height: 100%; object-fit: cover; }
         .header h1 { font-size: 22px; font-weight: 700; color: #1a202c; margin-bottom: 6px; }
         .header p { color: #718096; font-size: 14px; }
         .form-group { margin-bottom: 20px; }
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['token'])) {
 <div class="container">
     <div class="card">
         <div class="header">
-            <div class="logo"><i class="fas fa-user-check"></i></div>
+            <div class="logo"><img src="assets/image/logo.jfif" alt="IUA Logo"></div>
             <h1>Activation du compte</h1>
             <p>Définissez votre mot de passe pour activer votre compte enseignant</p>
         </div>

@@ -30,7 +30,7 @@ try {
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
         <div class="brand-icon">
-            <i class="fas fa-graduation-cap"></i>
+            <img src="<?= BASE_URL ?>assets/image/logo.jfif" alt="IUA Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
         </div>
         <div class="brand-text">
             <h2>IUA Vacations</h2>
