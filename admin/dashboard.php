@@ -95,7 +95,7 @@ include __DIR__ . '/../includes/header.php';
 
 <!-- Cartes Statistiques Décisionnelles -->
 <div class="stats-grid" style="margin-bottom: 25px;">
-    <div class="stat-card primary" style="background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%); color: white; border: none; box-shadow: 0 10px 15px -3px rgba(49, 130, 206, 0.4);">
+    <div class="stat-card primary" style="background: linear-gradient(135deg, #42B4E6 0%, #2A9BD4 100%); color: white; border: none; box-shadow: 0 10px 15px -3px rgba(66, 180, 230, 0.4);">
         <div class="stat-icon" style="background: rgba(255,255,255,0.2); color: white;"><i class="fas fa-chalkboard-teacher"></i></div>
         <div class="stat-info">
             <h3 style="color: white; font-size: 28px;"><?= $totalEnseignants ?></h3>
@@ -179,7 +179,7 @@ include __DIR__ . '/../includes/header.php';
                         <p style="font-size: 12px; color: var(--text-muted);">Aucune alerte majeure détectée.</p>
                     </div>
                 <?php else: foreach($recommandations as $rec): 
-                    $colors = ['danger' => '#e53e3e', 'warning' => '#dd6b20', 'info' => '#3182ce'];
+                    $colors = ['danger' => '#e53e3e', 'warning' => '#dd6b20', 'info' => '#42B4E6'];
                     $bgColors = ['danger' => '#fff5f5', 'warning' => '#fffff0', 'info' => '#ebf8ff'];
                     $color = $colors[$rec['type']];
                     $bg = $bgColors[$rec['type']];
@@ -243,7 +243,7 @@ if(ctxHeures) {
                 {
                     label: 'Heures normales',
                     data: <?= json_encode(array_map(fn($m) => floatval($m['normales']), $heuresParMois)) ?>,
-                    backgroundColor: '#3182ce',
+                    backgroundColor: '#42B4E6',
                     borderRadius: 4
                 },
                 {

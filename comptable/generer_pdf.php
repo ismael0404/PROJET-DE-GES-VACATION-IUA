@@ -68,7 +68,7 @@ include __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <h3 style="color:#2b6cb0;margin-bottom:15px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">Période : <?= htmlspecialchars($p['mois'] . ' ' . $p['annee']) ?></h3>
+        <h3 style="color:#42B4E6;margin-bottom:15px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">Période : <?= htmlspecialchars($p['mois'] . ' ' . $p['annee']) ?></h3>
 
         <table class="document-table">
             <thead>

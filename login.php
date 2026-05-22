@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0a1628 0%, #1a365d 40%, #2b6cb0 100%);
+            background: linear-gradient(135deg, #0a1628 0%, #164e80 40%, #42B4E6 100%);
             position: relative;
             overflow: hidden;
         }
@@ -102,8 +102,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(ellipse at 30% 20%, rgba(66, 153, 225, 0.15) 0%, transparent 50%),
-                        radial-gradient(ellipse at 70% 80%, rgba(49, 130, 206, 0.1) 0%, transparent 50%);
+            background: radial-gradient(ellipse at 30% 20%, rgba(66, 180, 230, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(66, 180, 230, 0.1) 0%, transparent 50%);
             animation: float 15s ease-in-out infinite;
         }
 
@@ -180,14 +180,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
-            box-shadow: 0 8px 24px rgba(43, 108, 176, 0.35);
+            box-shadow: 0 8px 24px rgba(66, 180, 230, 0.35);
             animation: logoPulse 2s ease-in-out infinite;
             overflow: hidden;
         }
 
         @keyframes logoPulse {
-            0%, 100% { box-shadow: 0 8px 24px rgba(43, 108, 176, 0.35); }
-            50% { box-shadow: 0 8px 36px rgba(43, 108, 176, 0.5); }
+            0%, 100% { box-shadow: 0 8px 24px rgba(66, 180, 230, 0.35); }
+            50% { box-shadow: 0 8px 36px rgba(66, 180, 230, 0.5); }
         }
 
         .login-logo img { width: 100%; height: 100%; object-fit: cover; }
@@ -225,7 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             letter-spacing: 0.3px;
         }
         .role-badge.admin { background: #fff5f5; color: #e53e3e; }
-        .role-badge.enseignant { background: #ebf8ff; color: #3182ce; }
+        .role-badge.enseignant { background: #e8f7fd; color: #42B4E6; }
         .role-badge.comptable { background: #f0fff4; color: #38a169; }
         .role-badge i { font-size: 10px; }
 
@@ -272,13 +272,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .input-wrapper input:focus {
-            border-color: #3182ce;
+            border-color: #42B4E6;
             background: #fff;
-            box-shadow: 0 0 0 4px rgba(49, 130, 206, 0.1);
+            box-shadow: 0 0 0 4px rgba(66, 180, 230, 0.1);
         }
 
         .input-wrapper input:focus ~ i.field-icon {
-            color: #3182ce;
+            color: #42B4E6;
         }
 
         .toggle-password {
@@ -319,7 +319,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .btn-login {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #2b6cb0, #3182ce);
+            background: linear-gradient(135deg, #2A9BD4, #42B4E6);
             color: #fff;
             border: none;
             border-radius: 14px;
@@ -328,7 +328,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             font-family: inherit;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 14px rgba(43, 108, 176, 0.35);
+            box-shadow: 0 4px 14px rgba(66, 180, 230, 0.35);
             text-transform: uppercase;
             letter-spacing: 0.8px;
             display: flex;
@@ -339,8 +339,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(43, 108, 176, 0.5);
-            background: linear-gradient(135deg, #2c5282, #2b6cb0);
+            box-shadow: 0 8px 25px rgba(66, 180, 230, 0.5);
+            background: linear-gradient(135deg, #2A9BD4, #3AA8D8);
         }
 
         .btn-login:active {
@@ -375,7 +375,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .login-footer .brand {
-            color: #3182ce;
+            color: #42B4E6;
             font-weight: 600;
         }
 

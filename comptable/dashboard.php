@@ -143,12 +143,12 @@ include __DIR__ . '/../includes/header.php';
     <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="card" style="flex:1;">
             <div class="card-body" style="display:flex;align-items:center;gap:20px;">
-                <div style="background:#ebf8ff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#3182ce;font-size:24px;">
+                <div style="background:#e8f7fd;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#42B4E6;font-size:24px;">
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div>
                     <p style="margin:0;font-size:14px;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Prévision mois prochain</p>
-                    <h3 style="margin:5px 0 0 0;font-size:28px;color:#2c5282;"><?= formatMontant($prevision) ?></h3>
+                    <h3 style="margin:5px 0 0 0;font-size:28px;color:#2A9BD4;"><?= formatMontant($prevision) ?></h3>
                     <p style="margin:5px 0 0 0;font-size:12px;color:var(--text-secondary);">Basé sur la moyenne des 3 derniers mois</p>
                 </div>
             </div>

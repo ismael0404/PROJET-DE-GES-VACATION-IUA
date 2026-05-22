@@ -133,7 +133,7 @@ include __DIR__ . '/../includes/header.php';
 .chat-input-area { position: relative; z-index: 1; padding: 15px 20px; background: #f0f0f0; display: flex; gap: 10px; align-items: center; }
 .chat-input { flex: 1; border: none; padding: 12px 20px; border-radius: 20px; outline: none; font-size: 14px; }
 .chat-send-btn { background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
-.chat-send-btn:hover { background: #2b6cb0; }
+.chat-send-btn:hover { background: #2A9BD4; }
 </style>
 
 <div class="page-header">

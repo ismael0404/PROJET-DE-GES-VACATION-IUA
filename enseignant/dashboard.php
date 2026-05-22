@@ -270,7 +270,7 @@ if (ctx) {
                 label: 'Normales',
                 data: " . json_encode($chartNormales) . ",
                 backgroundColor: 'rgba(49, 130, 206, 0.2)',
-                borderColor: '#3182ce',
+                borderColor: '#42B4E6',
                 borderWidth: 2, borderRadius: 8, borderSkipped: false
             },{
                 label: 'Supplémentaires',

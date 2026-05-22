@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['token'])) {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #0a1628 0%, #1a365d 40%, #2b6cb0 100%);
+            background: linear-gradient(135deg, #0a1628 0%, #164e80 40%, #42B4E6 100%);
         }
         .container { width: 100%; max-width: 460px; padding: 20px; }
         .card {
@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['token'])) {
         .input-wrapper { position: relative; }
         .input-wrapper i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #a0aec0; font-size: 16px; }
         .input-wrapper input { width: 100%; padding: 14px 16px 14px 46px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 15px; font-family: inherit; color: #2d3748; background: #f7fafc; outline: none; transition: all 0.3s; }
-        .input-wrapper input:focus { border-color: #38a169; background: #fff; box-shadow: 0 0 0 4px rgba(56,161,105,0.1); }
+        .input-wrapper input:focus { border-color: #42B4E6; background: #fff; box-shadow: 0 0 0 4px rgba(66,180,230,0.1); }
         .alert { padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 14px; display: flex; align-items: center; gap: 10px; }
         .alert.error { background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; }
         .alert.success { background: #f0fff4; border: 1px solid #c6f6d5; color: #276749; }
@@ -110,13 +110,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['token'])) {
         }
         .btn-success { background: linear-gradient(135deg, #38a169, #48bb78); color: #fff; box-shadow: 0 4px 14px rgba(56,161,105,0.35); }
         .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(56,161,105,0.5); }
-        .btn-primary { background: linear-gradient(135deg, #2b6cb0, #3182ce); color: #fff; box-shadow: 0 4px 14px rgba(43,108,176,0.35); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #2A9BD4, #42B4E6); color: #fff; box-shadow: 0 4px 14px rgba(66,180,230,0.35); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-primary:hover { transform: translateY(-2px); }
         .password-strength { margin-top: 8px; height: 4px; border-radius: 2px; background: #e2e8f0; overflow: hidden; }
         .password-strength .bar { height: 100%; width: 0; border-radius: 2px; transition: all 0.3s; }
         .footer { text-align: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
         .footer p { font-size: 12px; color: #a0aec0; }
-        .footer a { color: #3182ce; text-decoration: none; font-weight: 600; }
+        .footer a { color: #42B4E6; text-decoration: none; font-weight: 600; }
     </style>
 </head>
 <body>

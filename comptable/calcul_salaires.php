@@ -128,11 +128,11 @@ include __DIR__ . '/../includes/header.php';
 </div>
 
 <?php if ($modeSimulation): ?>
-<div class="alert alert-info" style="margin-bottom:20px;display:flex;align-items:center;gap:15px;background:#ebf8ff;border-left:4px solid #3182ce;padding:15px;border-radius:4px;">
-    <i class="fas fa-info-circle" style="color:#3182ce;font-size:24px;"></i>
+<div class="alert alert-info" style="margin-bottom:20px;display:flex;align-items:center;gap:15px;background:#e8f7fd;border-left:4px solid #42B4E6;padding:15px;border-radius:4px;">
+    <i class="fas fa-info-circle" style="color:#42B4E6;font-size:24px;"></i>
     <div>
-        <h4 style="margin:0;color:#2b6cb0;">Mode Simulation Activé</h4>
-        <p style="margin:5px 0 0 0;font-size:14px;color:#2c5282;">Ce tableau montre les paiements calculés en incluant les heures normales et les heures supplémentaires validées, mais <strong>aucun paiement n'est enregistré en base de données</strong>.</p>
+        <h4 style="margin:0;color:#2A9BD4;">Mode Simulation Activé</h4>
+        <p style="margin:5px 0 0 0;font-size:14px;color:#2A9BD4;">Ce tableau montre les paiements calculés en incluant les heures normales et les heures supplémentaires validées, mais <strong>aucun paiement n'est enregistré en base de données</strong>.</p>
     </div>
 </div>
 <?php endif; ?>

@@ -191,7 +191,7 @@ function getRoleLabel($role) {
 function getRoleColor($role) {
     $colors = [
         'admin' => '#e53e3e',
-        'enseignant' => '#3182ce',
+        'enseignant' => '#42B4E6',
         'comptable' => '#38a169'
     ];
     return $colors[$role] ?? '#718096';
@@ -331,7 +331,7 @@ function calculateEnseignantScore($enseignantId) {
         // Badges
         $badges = [];
         if ($totalHeures >= 20) $badges[] = ['id' => 'actif', 'label' => 'Actif', 'icon' => '🏆', 'color' => '#dd6b20'];
-        if ($tauxValidation >= 90 && $totalDecisions >= 5) $badges[] = ['id' => 'ponctuel', 'label' => 'Ponctuel', 'icon' => '⭐', 'color' => '#3182ce'];
+        if ($tauxValidation >= 90 && $totalDecisions >= 5) $badges[] = ['id' => 'ponctuel', 'label' => 'Ponctuel', 'icon' => '⭐', 'color' => '#42B4E6'];
         if ($totalHeures >= 100) $badges[] = ['id' => 'expert', 'label' => 'Expert', 'icon' => '🎓', 'color' => '#805ad5'];
         if ($totalValidations >= 50) $badges[] = ['id' => 'veteran', 'label' => 'Vétéran', 'icon' => '🛡️', 'color' => '#38a169'];
 

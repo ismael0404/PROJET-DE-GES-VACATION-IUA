@@ -107,8 +107,8 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'Dépenses globales (FCFA)',
                 data: " . json_encode($dataEvol) . ",
-                borderColor: '#3182ce',
-                backgroundColor: 'rgba(49, 130, 206, 0.1)',
+                borderColor: '#42B4E6',
+                backgroundColor: 'rgba(66, 180, 230, 0.1)',
                 borderWidth: 3,
                 fill: true,
                 tension: 0.4
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
             labels: " . json_encode($labelsCours) . ",
             datasets: [{
                 data: " . json_encode($dataCours) . ",
-                backgroundColor: ['#e53e3e','#dd6b20','#d69e2e','#38a169','#319795','#3182ce','#553c9a','#d53f8c','#718096','#1a202c']
+                backgroundColor: ['#e53e3e','#dd6b20','#d69e2e','#38a169','#319795','#42B4E6','#553c9a','#d53f8c','#718096','#1a202c']
             }]
         },
         options: { responsive: true, maintainAspectRatio: false }
