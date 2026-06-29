@@ -45,7 +45,7 @@ include __DIR__ . '/../includes/header.php';
         <button class="btn btn-primary" data-modal="modalAddEdt">
             <i class="fas fa-plus"></i> Ajouter un créneau
         </button>
-        <button class="btn btn-outline btn-print">
+        <button class="btn btn-outline btn-print" onclick="window.print()">
             <i class="fas fa-print"></i> Imprimer
         </button>
     </div>

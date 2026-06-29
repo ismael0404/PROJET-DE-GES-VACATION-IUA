@@ -64,7 +64,7 @@ include __DIR__ . '/../includes/header.php';
         <h1><i class="fas fa-chart-bar" style="color:var(--primary);margin-right:10px;"></i>Rapports</h1>
         <p class="breadcrumb"><a href="<?= BASE_URL ?>admin/dashboard.php">Dashboard</a> / Rapports</p>
     </div>
-    <button class="btn btn-outline btn-print">
+    <button class="btn btn-outline btn-print" onclick="window.print()">
         <i class="fas fa-print"></i> Imprimer
     </button>
 </div>
